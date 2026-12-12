@@ -1,0 +1,30 @@
+/* Lanternfall page shell: the canvas is the whole game, scaled to fit. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #04121c;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(1100px 620px at 50% 38%, #123a4d 0%, #082433 55%, #04121c 100%);
+}
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  cursor: pointer;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(240, 198, 116, 0.25);
+  background: #07202f;
+}
+#fallback {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  margin: 0; padding: 6px 14px; max-width: 92vw; text-align: center;
+  color: #cfe3e8; background: rgba(4, 18, 28, 0.72); border-radius: 999px;
+  font-size: 13px; letter-spacing: 0.02em; pointer-events: none;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+body.no-js #fallback, #stage:focus-within #fallback { opacity: 1; }
